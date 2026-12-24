@@ -7,79 +7,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PromptReverse — Image to Prompt</title>
 
-    <!-- Load the fonts used by the editorial design -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 
-    <!-- Load the website stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Main page wrapper -->
     <main class="page-wrapper">
 
-        <!-- Website navigation and brand name -->
         <header class="site-header">
-            <a class="brand" href="#" aria-label="PromptReverse home">
+            <a class="brand" href="#">
                 <span class="brand-mark">P.</span>
                 <span>PromptReverse</span>
             </a>
 
-            <span class="header-note">IMAGE INTELLIGENCE TOOL</span>
+            <span class="header-note">IMAGE TO PROMPT</span>
         </header>
 
-        <!-- Main introduction -->
         <section class="hero">
-            <p class="eyebrow">SEE BEYOND THE IMAGE</p>
 
-            <h1>
-                Every image has a story.<br>
-                <em>Let's turn it into a prompt.</em>
-            </h1>
+            <h1>Turn images into prompts.</h1>
 
             <p class="hero-description">
-                Upload an image and let PromptReverse uncover its visual details
-                to create a detailed image-generation prompt.
+                Upload an image to analyze its visual elements
+                and generate a detailed image-generation prompt.
             </p>
 
-            <!-- Minimal visual showing image-to-prompt conversion -->
-            <div class="visual-flow" aria-label="Image converted into a text prompt">
-                <div class="visual-image">
-                    <svg viewBox="0 0 120 90" role="img" aria-label="Landscape image illustration">
-                        <rect width="120" height="90" rx="5" fill="#4b3548"/>
-                        <circle cx="86" cy="24" r="11" fill="#e8b5c8"/>
-                        <path d="M0 68 L35 30 L60 61 L78 43 L120 78 L120 90 L0 90Z" fill="#b9859f"/>
-                        <path d="M0 76 L36 52 L62 72 L88 57 L120 79 L120 90 L0 90Z" fill="#76546f"/>
-                    </svg>
-                    <span>IMAGE</span>
-                </div>
-
-                <div class="flow-arrow" aria-hidden="true">→</div>
-
-                <div class="visual-prompt">
-                    <div class="prompt-lines" aria-hidden="true">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                    <span>PROMPT</span>
-                </div>
-            </div>
         </section>
 
-        <!-- Image upload workspace -->
         <section class="workspace">
 
             <div class="workspace-heading">
-                <div>
-                    <p class="section-label">01 / START HERE</p>
-                    <h2>Upload your image</h2>
-                </div>
-
+                <h2>Upload image</h2>
                 <span class="format-note">PNG · JPG · WEBP</span>
             </div>
 
@@ -87,7 +50,6 @@
                 Choose an image from your device or drag and drop it below.
             </p>
 
-            <!-- Image file selector -->
             <label for="imageInput" class="file-label">
                 <span class="upload-symbol">＋</span>
                 <span>Choose an image</span>
@@ -101,42 +63,54 @@
 
             <span class="size-note">Maximum file size: 10 MB</span>
 
-            <!-- Uploaded image preview and drag-and-drop area -->
             <div id="imagePreview">
+
                 <div class="preview-placeholder">
                     <span class="placeholder-symbol">＋</span>
                     <p>Your image preview will appear here</p>
                     <span>Drag an image into this area</span>
                 </div>
+
             </div>
 
-            <!-- Upload and analysis status message -->
             <p id="message" role="status" aria-live="polite"></p>
 
-            <!-- Image action buttons -->
             <div class="button-group">
+
                 <button id="removeButton" class="secondary-button" disabled>
                     Remove image
                 </button>
 
                 <button id="analyzeButton" class="primary-button" disabled>
-                    Analyze image <span aria-hidden="true">→</span>
+                    Analyze image <span>→</span>
                 </button>
+
             </div>
+
+            <section id="resultSection" class="result-container" hidden>
+
+                <h2 class="result-heading">Generated prompt</h2>
+
+                <div id="promptText" class="prompt-text"></div>
+
+                <button id="copyButton" class="copy-button">
+                    Copy prompt
+                </button>
+
+            </section>
 
         </section>
 
-        <!-- Website footer -->
         <footer class="site-footer">
             <span>PromptReverse</span>
-            <span class="footer-divider">/</span>
-            <span>Made for visual thinkers</span>
+            <span class="footer-divider">·</span>
+            <span>Image to prompt</span>
         </footer>
 
     </main>
 
-    <!-- Load the website functionality -->
     <script src="script.js"></script>
 
 </body>
+
 </html>
